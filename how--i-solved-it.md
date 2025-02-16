@@ -90,10 +90,13 @@ so I open the **docker desktop** and in the volume modified the file to be: `"ca
  - replace the `FROM docker-io.art.code.pan.run/python:3.11-slim` with FROM python:3.11-slim` 
  - Removed the `VOLUME /home/tdt`
  - Added `LOG_FILE_DIR = /home/tdt/logs`
- - commented the line `# time.sleep(random.randint(1, 5))`
+ - commentted the line `# time.sleep(random.randint(1, 5))`
  - Ran again `docker build -t solved_ctf .`
  - Ran `docker build -t solved_ctf .`
  - Ran `docker run --name solvedCTF -p 8080:8080 solved_ctf`, for test purposes
+ - create new image so i can upload the the docker image to the [DockerHub](https://hub.docker.com/r/teranitos/solved_ctf)
+
+## 7th step
 
 
 
