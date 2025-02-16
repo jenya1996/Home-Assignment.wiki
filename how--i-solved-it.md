@@ -87,9 +87,13 @@ so I open the **docker desktop** and in the volume modified the file to be: `"ca
 
  - I used the `docker cp workCTF:home/tdt .` command to copy the files to my folder
  - Ran `docker build -t solved_ctf .` and got an error on at about the image
- - replace the `FROM docker-io.art.code.pan.run/python:3.11-slim` with FROM python:3.11-slim` and removed the `VOLUME /home/tdt`
+ - replace the `FROM docker-io.art.code.pan.run/python:3.11-slim` with FROM python:3.11-slim` 
+ - Removed the `VOLUME /home/tdt`
+ - Added `LOG_FILE_DIR = /home/tdt/logs`
+ - commented the line `# time.sleep(random.randint(1, 5))`
  - Ran again `docker build -t solved_ctf .`
-
+ - Ran `docker build -t solved_ctf .`
+ - Ran `docker run --name solvedCTF -p 8080:8080 solved_ctf`, for test purposes
 
 
 
