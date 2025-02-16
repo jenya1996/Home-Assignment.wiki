@@ -64,13 +64,17 @@ so I open the **docker desktop** and in the volume modified the file to be: `"ca
 
 ![image](https://github.com/user-attachments/assets/f251a5cd-4e1d-4cb1-82b8-68010cee4402)
 
-and rerun the POST request in the **postman**
-got the error at the `'mkdir /tmp/test-dir'`
-so i remove the file using `'rm -rf /tmp/test-dir'`
-and rerun the POST request in the **postman**
-got the error at the `'cat /tmp/test-dir/file.txt'`
-so i remove the file using `'rm -rf /tmp/test-dir'`
-so i restarted the docker container because i need the changed to get updated. 
+and rerun the POST request in the **postman**  
+got new error at the `'mkdir /tmp/test-dir'`  
+so i remove the file using `'rm -rf /tmp/test-dir'`  
+and rerun the POST request in the **postman**  
+got the error at the `'cat /tmp/test-dir/file.txt'`  
+so i remove the file using `'rm -rf /tmp/test-dir'`  
+so i restarted the docker container because i need the changed to get updated.   
+and i got my `{"result": true}`
+
+![image](https://github.com/user-attachments/assets/caaadb60-8062-4873-9349-14250070d0d1)
+
 
 
 
