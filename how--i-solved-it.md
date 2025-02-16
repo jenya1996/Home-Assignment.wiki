@@ -65,16 +65,30 @@ so I open the **docker desktop** and in the volume modified the file to be: `"ca
 ![image](https://github.com/user-attachments/assets/f251a5cd-4e1d-4cb1-82b8-68010cee4402)
 
 - I rerun the POST request in the **postman**  
-- got new error at the `'mkdir /tmp/test-dir'`  
-- so i remove the file using `'rm -rf /tmp/test-dir'`  
-- and rerun the POST request in the **postman**  
-- got the error at the `'cat /tmp/test-dir/file.txt'`  
-- so i remove the file using `'rm -rf /tmp/test-dir'`  
-- so i restarted the docker container because i need the changed to get updated.   
-- and i got my `{"result": true}`
+- Got new error at the `'mkdir /tmp/test-dir'`  
+- I remove the file using `'rm -rf /tmp/test-dir'`  
+- I rerun the POST request in the **postman**  
+- Got the error at the `'cat /tmp/test-dir/file.txt'`  
+- I remove the file using `'rm -rf /tmp/test-dir'`  
+- I restarted the docker container because I needed to updated the changed in the `webapp.py`.   
+- and I got my `{"result": true}`
 
 ![image](https://github.com/user-attachments/assets/caaadb60-8062-4873-9349-14250070d0d1)
 
+## 5th step
+ - I sent again the POST request (I didn't used `'rm -rf /tmp/test-dir'` to test if i need to delete the file) just to double check and got the `{"result": false}`
+ - I decided to add `'rm -rf /tmp/test-dir'` to the file so it will delete the file before trying to make it.
+
+![image](https://github.com/user-attachments/assets/2d408f0f-1099-4a9f-80df-27c693b56caf)
+
+ - I restarted the docker container and sent twice POST request to double check that there is no error.
+
+## 6th step
+
+ - I used the `docker cp workCTF:home/tdt .` command to copy the files to my folder
+ - Ran `docker build -t solved_ctf .` and got an error on at about the image
+ - replace the `FROM docker-io.art.code.pan.run/python:3.11-slim` with FROM python:3.11-slim` and removed the `VOLUME /home/tdt`
+ - Ran again `docker build -t solved_ctf .`
 
 
 
