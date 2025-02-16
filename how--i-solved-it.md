@@ -44,49 +44,33 @@ log_file_path = os.path.join(log_file_dir, *"path-to-the-log-file", "log.log")
 os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
 logging.basicConfig(filename=log_file_path, level=logging.INFO, format='%(asctime)s - %(message)s')
 logger = logging.getLogger(__name__)
-
-commands = [
-    "echo 'Starting process'",
-    "mkdir /tmp/test-dir",
-    "touch /tmp/test-dir/file1.txt",
-    "ls -lah /tmp/test-dir",
-    "rm -rf /tmp/test-dir",
-    "mkdir /tmp/test-dir",
-    "touch /tmp/test-dir/file1.txt",
-    "echo H >> /tmp/test-dir/file1.txt",
-    "echo E >> /tmp/test-dir/file1.txt",
-    "echo L >> /tmp/test-dir/file1.txt",
-    "echo L >> /tmp/test-dir/file1.txt",
-    "echo O >> /tmp/test-dir/file1.txt",
-    "cat /tmp/test-dir/file.txt"
-]
-
-
-def exec_command(command):
-    result = subprocess.run(["bash", "-c", command], capture_output=True, text=True)
-    rc = result.returncode
-    stdout = result.stdout.replace("\n\n", "\n")
-    stderr = result.stderr.replace("\n\n", "\n")
-    return stdout, stderr, rc
-
-
-def generate_log():
-    for c in commands:
-        time.sleep(random.randint(1, 5))
-        logger.info(f"Executing '{c}'")
-        stdout, stderr, rc = exec_command(c)
-        logger.info(f"RC: '{rc}'")
-        logger.info(f"OUTPUT: \n{stdout if stdout else stderr if stderr else None}")
-        if rc != 0:
-            return False
-    return True
 ```
+![image](https://github.com/user-attachments/assets/052417ed-9437-4e52-b298-23074733265d)
 
+next I `cat p/a/t/h/-/t/o/-/t/h/e/-/l/o/g/-/f/i/l/e/log.log`
 
+![image](https://github.com/user-attachments/assets/6b1b8e1e-bc99-469f-bcc7-5d92a536fb94)
 
+I saw that there is that all the commands where executed properly except the last one:
+```
+2025-02-16 15:05:17,359 - Executing 'cat /tmp/test-dir/file.txt'
+2025-02-16 15:05:17,361 - RC: '1'
+2025-02-16 15:05:17,361 - OUTPUT:
+cat: /tmp/test-dir/file.txt: No such file or directory
+```
+It took a second look at the `webapp.py`, and me a moment to see the problem: 
+ - in the commands list that it was miss spelled: `"cat /tmp/test-dir/file.txt"`
+so I open the **docker desktop** and in the volume modified the file to be: `"cat /tmp/test-dir/file1.txt"`
 
+![image](https://github.com/user-attachments/assets/f251a5cd-4e1d-4cb1-82b8-68010cee4402)
 
-
+and rerun the POST request in the **postman**
+got the error at the `'mkdir /tmp/test-dir'`
+so i remove the file using `'rm -rf /tmp/test-dir'`
+and rerun the POST request in the **postman**
+got the error at the `'cat /tmp/test-dir/file.txt'`
+so i remove the file using `'rm -rf /tmp/test-dir'`
+so i restarted the docker container because i need the changed to get updated. 
 
 
 
