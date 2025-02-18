@@ -98,6 +98,6 @@ so I open the **docker desktop** and in the volume modified the file to be: `"ca
 
 ## 7th step
 
-
+After little play and change of the original `webapp.py`, I did a little more readable log format.
 
 
